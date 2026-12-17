@@ -1,9 +1,9 @@
 # Mission Log — LLM Final Project
 
-**Student Name:** [Your Name]
-**GitHub Username:** [your-username]
-**Repository:** https://github.com/your-username/ai-programming
-**Semester:** [Semester/Year]
+**Student Name:** Sameer Patel
+**GitHub Username:** SBpatel17
+**Repository:** https://github.com/SBpatel17/ai-programming
+**Semester:** [Fall/2026]
 
 ---
 
@@ -23,37 +23,43 @@ For each mission, you must provide:
 
 ## Mission 01 · Find the Signal
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** 12/17/2026
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
-[Paste the checkpoint output here, or describe your screenshot]
+Mission 1 passed.
 
 
 ### Experiment
 
 **What I changed:**
-[Describe what you did for the experiment]
+The sample size from 0 50 and 90 percent of the text
 
 **What I expected:**
-[What did you think would happen?]
+plain output
 
 **What actually happened:**
-[Paste the three sample outputs and describe what you observed]
+'First Citizen:\nBefore we proceed any further, hear me speak.\n\nAll:\nSpeak, speak.\n\nFirst Citizen:\nYou are all resolved ra'
+
+" flattering truth of sleep,\nMy dreams presage some joyful news at hand:\nMy bosom's lord sits lightly in his throne;\nAnd "
+
+'?\n\nGREMIO:\nGood morrow, neighbour Baptista.\n\nBAPTISTA:\nGood morrow, neighbour Gremio.\nGod save you, gentlemen!\n\nPETRUCHI'
+
+it added the formatting and the /n for what I assume are line breaks. some words were cut off and it keep the speaker labels and capitiolization.
 
 **My interpretation:**
-[What formatting patterns did you notice? Speaker names? Line breaks? Punctuation? Capitalization?]
+It looks like the model wants to learn the layout and structure of the text as a pattern including new lines between speakers and punctuation.
 
 ### Comprehension Questions
 
 **1. What is the model's training objective?**
-[Your answer]
+Predict the next token from the one before it.
 
 **2. Which split changes the weights?**
-[Your answer]
+Training
 
 **3. Why keep validation separate?**
-[Your answer]
+To test performance on unseen text. It shows if the moidel is learning patterns or memorizing text.
 
 ---
 

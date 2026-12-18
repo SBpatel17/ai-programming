@@ -107,36 +107,91 @@ BLOCK_SIZE controls context length and BATCH_SIZE controls how many examples are
 ## Mission 03 · Make It Speak Badly
 
 **Date completed:** 12/17/26
-**Checkpoint passed:** [Yes / No]
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
-[Paste the before/after generation output and loss values here]
+0 4.73106575012207
+100 3.535327434539795
+200 2.934123992919922
+300 2.682173728942871
+400 2.5824098587036133
 
+ROMEO:
+ALULY: moJus!
 
+ch oang tun,
+3F siarewn BRINodoENGousorINGoy qunesizeeHejer! RYTo arereOLAsiHAneth try ithe:
+MellyPu Y s tisale athy r wxatheO:!Sora dDovet ero II'shi r!
+Da weris e h I they, mHALO eAnour? fne his rerthth NUEThercor ave hesheark or lagnof hethe
+Anonad is; anous ! o ces, arell Pokiout'du hyovey; h m! :
+BU! y.qus. LYThe ty ,Prit busYO appaveein do3R: reve ro my,
+INGothe t whbrof 'd.
+A
 ### Experiment
 
 **What I changed:**
-[Describe training one model for 20 steps and another for 500]
+range(500) changed to range(20) and range(1000)
 
 **What I expected:**
-[What did you think would differ between the two?]
+I expected the runs with more loops to be more "accurate"
 
 **What actually happened:**
-[Paste both generated outputs]
+20
+ROMEO:
+dZJ yB&VsL,oaDo. e:bJR RLuarD:Kxj-ZlnEDPe?YHAYFb'jdMbYvvfCwfXqSNDHeE:JUC'egqS.KErp,etRcEYrKYBo.'t
+Z.ED!PcT;TuaiD;ECz?yUyi,NVZL DbqX:OcOmmMvrxQuGoqcD?yyBscKwN.sTKtv$ ixDP yC:?Pidn:lk-Qo!-,mPeS'dQd.JMe&PsSmiDYTuEbsJpYLvjHSecJ ixD-sQsCy
+&:GCiDKXzD,PyXT3DfiJDtUerxfAbjz'Buwi;EYaDf:;R$IFXyKBsZPSfnE&GsPCD$DoWIF!e
+JIclKHEOPeQ!HEA
+dn PK!-,&V;zZ.KsoGIpY3m:q'!fmPRGC3hSoDoT;RyT,;RhZ3miE fPCcqsk,BKtqJp&VVD!:&e
+
+1000
+ROMEO:
+
+
+IS:
+IO: de,
+AREERYon lfrRY:
+LENCOFak wad LI tll ar tret,
+Thawi CENIOND:
+STUEThevere h that ard;
+The,-
+
+NCasor; he ss,
+s sar IXIN alar tthidot ded pllor ul.
+D:
+WAnd avay thet is gel w!
+A:
+Sardith he chas,qulang hodear
+Wiree l tou.
+
+Whane s,
+COMARGL:
+APly alomyo ouresanoumef y I:
+Bepy.
+'la tirverive brsesthen;
+Anentexpil:XE m.
+
+DWhellly, cemeppr,
+ARovemathengreiroveaRICET:
+
+Whe ge n ay.
+Hes.
+Anose
+
 
 **My interpretation:**
-[Be specific about spelling, spacing, punctuation, and letter combinations. "It got better" is not enough.]
+For the 20 run, it looks to be almost entirely jibberish except for Romeo, because it was not trained with enough loops.
+Compared to the 500 run the 1000 run had way better spacing, very silmilar formatting to the orginial. It tried to capliolize speakers and added the ":" after speakers. 
+It also made the speakers all caps. All gibberish past that. but the small ammount of loop changes makes a huge difference.
 
 ### Comprehension Questions
 
 **1. Why build a bigram model first when we know it will be bad?**
-[Your answer]
-
+It helps create a baseline, makes error checking easier vrs a more complicated dataset.
 **2. What are logits?**
-[Your answer]
-
+Scores for each possible next character that are not normalized.
 **3. What are the five important actions in the training loop?**
-[Your answer]
+Predict, Measure Loss, Clear oldgradients, Backpropagate, Update the perameters.
 
 ---
 

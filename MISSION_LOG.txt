@@ -106,7 +106,7 @@ BLOCK_SIZE controls context length and BATCH_SIZE controls how many examples are
 
 ## Mission 03 · Make It Speak Badly
 
-**Date completed:** [Date]
+**Date completed:** 12/17/26
 **Checkpoint passed:** [Yes / No]
 
 ### Checkpoint Evidence

@@ -244,44 +244,58 @@ It enforces that each position can not use future positions to cheat the trainin
 
 ## Mission 05 · Teach It What Matters
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** 12/17/26
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
-[Describe your attention map—is it lower triangular? Include screenshot if possible]
+It is lower triangular. It does not look ahead at all.
+
+https://gyazo.com/7751b5bace8451dfea0db9901a856a3b
 
 
 ### Experiment
 
 **What I changed:**
-[Describe removing the causal mask]
+I removed the mask by removing        
+ self.register_buffer(
+            "causal_mask",
+            torch.tril(torch.ones(block_size, block_size)),
+        )
+and
+        weights = weights.masked_fill(
+            self.causal_mask[:time_steps, :time_steps] == 0,
+            float("-inf"),
+        )
 
 **What I expected:**
-[What did you think would happen?]
-
+I expected the triangle to go away and the graph to be lit up across the entire spectrum.
 **What actually happened:**
-[Describe what the code did and what the map showed]
+What I expected happened. The code begain to look ahead instead of only looking behind
+https://gyazo.com/947e63b2dbc19f820eec8bcacebd999f
 
 **My interpretation:**
-[Why does a low loss alone not prove that a language-model setup is valid?]
+Because the model can look ahead without the mask, it will shown low loss but it is cheating not predicting.
+It should make the output less accurate without the mask since it can look ahead and cheat.
 
 ### Comprehension Questions
 
 **1. What are query, key, and value in one sentence each?**
-[Your answer]
+Query: what this position is looking for
+Key: what each position can match
+Value: the information each position can pass forward
 
 **2. Why do we scale the dot products by head_size ** -0.5?**
-[Your answer]
+It keeps the scores in a more managable range
 
 **3. Why must the mask be applied before softmax?**
-[Your answer]
+After softmax, negative infinity becomes zero probability. Future tokens cannot contribute.
 
 ---
 
 ## Mission 06 · Assemble the Transformer
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** 12/17/26
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
 [Paste the logits shape, loss value, and parameter count here]

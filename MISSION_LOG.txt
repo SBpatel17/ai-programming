@@ -212,27 +212,33 @@ logits:          torch.Size([64, 128, 65])
 ### Experiment
 
 **What I changed:**
-[Describe replacing the causal matrix with an identity matrix]
-
+I was a bit lost here so I had to get gemini's help.
+weights = torch.tril(torch.ones(time_steps, time_steps, device=device))
+changed to
+weights = torch.tril(torch.ones(time_steps, time_steps, device=device))
 **What I expected:**
-[What did you think would happen to loss and generation?]
-
+I assumed that the causal matrix would do better because it takes account for earlier embeddings.
 **What actually happened:**
-[Paste both results—identity vs. causal]
+The results were the same
 
+token IDs:       torch.Size([64, 128])
+token vectors:   torch.Size([64, 128, 64])
+context vectors: torch.Size([64, 128, 64])
+logits:          torch.Size([64, 128, 65])
 **My interpretation:**
-[Why did the results differ, or not differ? What does this tell you about context?]
+The results did not differ, even though i thought they would. My guess it that the results were the same was because the idenitiy model doesnt loose the order of a phrase. where as taking the average would as in the causal matrix.
 
 ### Comprehension Questions
 
 **1. Why is a token ID not enough—why do we need embeddings?**
-[Your answer]
+The token ID is a label and carries no meaning. Embeddings give each ID a vector. 
 
 **2. Why is position information necessary? (Think about "dog bites man" vs. "man bites dog")**
-[Your answer]
+Without position information a model would see dog bits man and man bites dog as the same vector.
+It allows the order to have context like we do in a language.
 
 **3. What does the lower-triangular matrix enforce?**
-[Your answer]
+
 
 ---
 

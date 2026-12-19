@@ -197,12 +197,16 @@ Predict, Measure Loss, Clear oldgradients, Backpropagate, Update the perameters.
 
 ## Mission 04 · Give It a Memory
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** 12/17/26
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
 
-[Paste the shape output here]
+token IDs:       torch.Size([64, 128])
+token vectors:   torch.Size([64, 128, 64])
+context vectors: torch.Size([64, 128, 64])
+logits:          torch.Size([64, 128, 65])
+
 
 
 ### Experiment

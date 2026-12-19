@@ -238,7 +238,7 @@ Without position information a model would see dog bits man and man bites dog as
 It allows the order to have context like we do in a language.
 
 **3. What does the lower-triangular matrix enforce?**
-
+It enforces that each position can not use future positions to cheat the training. 
 
 ---
 

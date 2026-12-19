@@ -298,7 +298,9 @@ After softmax, negative infinity becomes zero probability. Future tokens cannot 
 **Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
-[Paste the logits shape, loss value, and parameter count here]
+torch.Size([64, 128, 65])
+4.359933853149414
+Parameters: 824,897
 
 
 ### Experiment

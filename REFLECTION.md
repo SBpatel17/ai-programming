@@ -1,9 +1,9 @@
 # Reflection — LLM Final Project
 
-**Student Name:** [Your Name]
-**GitHub Username:** [your-username]
-**Repository:** https://github.com/your-username/ai-programming
-**Semester:** [Semester/Year]
+**Student Name:** Sameer Patel
+**GitHub Username:** SBpatel17
+**Repository:** https://github.com/SBpatel17ai-programming
+**Semester:** [Fall/2026]
 
 ---
 
@@ -38,7 +38,7 @@ Which parts of the model you just built correspond to which parts of that decisi
 
 ### My Response
 
-[Write your response here]
+In Lab 2, when I asked my assistant "Is the library open Saturday?", the Events panel showed Gemini calling get_campus_resource_info with "library". I now know it was really just predicting what text should come next. Google's Agent Development Kit (ADK) handed Gemini my function's name and description, my instructions and the question as one block of text. Gemini broke that text tokens and turned each into a number, like my Mission 02 tokenizer did with characters. Each number then became an embedding, a list of values capturing what that piece tends to mean and where it sits like we did in Mission 04. Attention then let the model look back over everything and focus on what mattered. In Mission 05 I saw one attention head pick out important earlier characters, Gemini does this on a huge scale, so "library" in the question connects to my tool description about campus services. That is also how "Where can I get help with my essay?" could be matched to the tutoring center. Gemini then did what my Mission 07 model does, it predicted the most likely next words, which happened to be a request to use the tool instead of a normal answer. Gemini never ran the tool itself the ADK ran my Python code and passed the result back as more text. This also shows why real data matters a model just predicts something that sounds right, which is how hallucinations happen.
 
 ---
 
@@ -52,7 +52,7 @@ Give one concrete moment from your missions where you had to apply a concept rat
 
 ### My Response
 
-[Write your response here]
+The simplest comparison is that memorizing a procedure is like knowing a few phrases in a different language, while understanding the principle is like being fluent in it. You may be able to ask where a hotel is, but if the conversation needs to go deeper, you will not be able to keep up. In this project the code was very similar to the video's, but the outputs were different. My Tiny Shakespeare vocabulary had 65 characters, and my loss values and generated text looked nothing like the Grimm's Fairy Tales results. If I had only memorized the procedure, it would have been very hard to tell whether my results were correct or broken. Understanding what should happen let me judge my own results and answer the mission questions. For example, in Mission 4, when I swapped the causal matrix for the identity matrix, the shape checkpoint printed exactly the same output for both, and at first I thought the experiment had failed. Once I understood that the matrix only changes which positions get blended together, not the size of anything, I knew the shapes had to match and that the real difference would show up in the loss and the generated text. 
 
 ---
 
@@ -66,7 +66,7 @@ Did you notice any "erosion" or verbosity in the code you worked with? Where wou
 
 ### My Response
 
-[Write your response here]
+I am unfortunately not very comfortable in Python, so I needed to rely on AI to debug the places where the lab's code did not work in the Colab environment. The Gemini explanations of errors were very helpful because they not only fixed the problem but explained what went wrong. I was not able to spot extra verbosity or erosion myself, because I mostly used the provided code and do not yet have enough experience to judge when code is longer than it needs to be. An experienced developer could probably have completed the missions with fewer cells and more condensed code, and could have fixed the errors without help. The missions did show me where understanding matters more than tests, as an example in Mission 5, the attention head with no mask ran without errors and reached a lower loss, but it was cheating by looking at the next character, and its generated text was worse. A test runner would have passed both, and only understanding what the code should do reveals the problem, which I would not have been able to do without assistance. This also applies to my own debugging, every fix Gemini gave me was AI-written code, and I only trusted it because the explanation made sense to me. That taught me that passing tests proves code runs, not that it is right, and I can only trust code as far as I understand it.
 
 ---
 
@@ -80,7 +80,7 @@ What did you learn that you could not have learned from using Gemini's API? Be h
 
 ### My Response
 
-[Write your response here]
+It is valuable to build something this small and limited because it helped me understand the "magic" behind how LLMs work. Before this course I knew that AI could hallucinate, but I never knew why. Now I understand that a language model always predicts the most likely next piece of text, so it will produce something that sounds right whether or not it is true. The closest analogy is having blueprints before building a house. It is important to understand the basics of a technology before you can start to build on it. Building my own model let me see things the Gemini API hides. I watched the loss drop from 4.36 to about 2.00 as the output went from random symbols to lines with real words and speaker names. I saw that temperature is not a creativity setting but a number that changes how risky the predictions are, with 0.5 repeating "the the" and 1.3 inventing words. Still, if I had only used the API, the inner workings would still feel like magic instead of a system that predicts text one piece at a time.
 
 ---
 

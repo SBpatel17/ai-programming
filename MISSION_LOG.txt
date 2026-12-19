@@ -463,17 +463,24 @@ He a
 
 **My comparison:**
 
+The random Transformer outputs pure gibberish. The bigram only remebers one character so it knows some spacing and short words,
+but thats about it. The trained transfomer so it can finish words and keeps the formatting, but does not understand meaning
+so it still does not make sense to read.
 
 ### Comprehension Questions
 
 **1. What three questions must training answer? (What proves training worked?)**
-[Your answer]
+
+Is training loss falling? Is validation loss also falling? Does sampled text become more structured?
+They all have to be true because just one alone can be misleading.
 
 **2. What does temperature change, and what does it not change?**
-[Your answer]
+The temperature changes how random the model will sample. The higher the temperature the more "bold" the model will pick values.
+Lower temperature will pick safe repetative characters, where as a higher temprature will pick riskier values.
 
 **3. Why is this a base model, not a chatbot?**
-[Your answer]
+
+This is only trained on Shakespere style text and not in conversation, so it can only try to mimic its training.
 
 ---
 
@@ -481,12 +488,12 @@ He a
 
 Before submitting, confirm:
 
-- [ ] All seven mission sections complete
-- [ ] Every mission has checkpoint evidence
-- [ ] Every mission has a documented experiment with interpretation
-- [ ] Every mission has all three questions answered in my own words
-- [ ] This file is committed and pushed to GitHub
-- [ ] No secrets or tokens appear anywhere in this file
+- [X] All seven mission sections complete
+- [X] Every mission has checkpoint evidence
+- [X] Every mission has a documented experiment with interpretation
+- [X] Every mission has all three questions answered in my own words
+- [X] This file is committed and pushed to GitHub
+- [X] No secrets or tokens appear anywhere in this file
 
 ---
 

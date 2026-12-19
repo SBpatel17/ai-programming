@@ -298,6 +298,7 @@ After softmax, negative infinity becomes zero probability. Future tokens cannot 
 **Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
+
 torch.Size([64, 128, 65])
 4.359933853149414
 Parameters: 824,897
@@ -306,66 +307,161 @@ Parameters: 824,897
 ### Experiment
 
 **What I changed:**
-[Describe printing parameter counts for one, two, and four layers]
+
+num_layers=x
+
+1 Layer
+
+torch.Size([64, 128, 65])
+4.301176071166992
+Parameters: 231,233
+
+2 Layer
+
+torch.Size([64, 128, 65])
+4.334599018096924
+Parameters: 429,121
+
+4 Layer
+
+torch.Size([64, 128, 65])
+4.3287153244018555
+Parameters: 824,897
 
 **What I expected:**
-[Which parts did you think would grow with depth?]
+I expected the logits to stay the same but the peramters to increase.
 
 **What actually happened:**
-[Paste the parameter counts for each layer count]
+1 layer 231,233
+2 layer 429,121
+4 layer 824,897
 
 **My interpretation:**
-[Which parts grow with depth? Which model will train more slowly and why?]
+because of the parameter increase due to multiple layers I belive that the the training time will increase the more layers there are.
 
 ### Comprehension Questions
 
 **1. Why does one attention head need multiple heads (multi-head attention)?**
-[Your answer]
+It technically does not need multiple heads. However multple heads allows the head to to predict several things at once, such as spelling, the start of a line and the like.
 
 **2. What is the role of the feed-forward layer compared to attention?**
-[Your answer]
+Attention lets each position gather information from earlier positions. 
+The feed-forward layer lets each position process what it gathered on its own.
 
 **3. What is the purpose of residual connections?**
-[Your answer]
+A residual connection means each layer adds a note to what it was handed instead of rewriting it from scratch.
 
 ---
 
 ## Mission 07 · Bring It to Life
 
-**Date completed:** [Date]
-**Final checkpoint passed:** [Yes / No]
+**Date completed:** 12/17/26
+**Final checkpoint passed:** Yes
 
 ### Final Checkpoint Verification
 
-- [ ] Training and validation losses are finite
-- [ ] Both improve during at least part of training
-- [ ] The model generates without exceeding the context window
-- [ ] Low and high temperatures produce visibly different samples
-- [ ] The checkpoint saves successfully
-- [ ] I can explain why this is a base model, not a chatbot
+- [X] Training and validation losses are finite
+- [X] Both improve during at least part of training
+- [X] The model generates without exceeding the context window
+- [X] Low and high temperatures produce visibly different samples
+- [X] The checkpoint saves successfully
+- [X] I can explain why this is a base model, not a chatbot
 
 ### Checkpoint Evidence
-[Paste loss values, sample outputs, and temperature comparisons here]
+0 {'train': 4.368464469909668, 'val': 4.361659049987793}
+250 {'train': 2.4739112854003906, 'val': 2.490522861480713}
+500 {'train': 2.330857276916504, 'val': 2.344613552093506}
+750 {'train': 2.16020131111145, 'val': 2.1904783248901367}
+1000 {'train': 2.022324323654175, 'val': 2.080929756164551}
+1250 {'train': 1.9273567199707031, 'val': 2.0045926570892334}
+
+
+TEMPERATURE 0.5
+
+ROMEO:
+Now and the still or sean the come the their will with shall ould ent
+That surk the pritil the have the will of the would the hee,
+This shat he son leave of a the ding the pleares of this in spill
+in the the stire of the poses the stake
+To the so this course frair and of thim by lise the sour love their and weare
+And the mouse dent, spere of so las
+
+TEMPERATURE 0.9
+
+ROMEO:
+Thad will a to greforne to such thall
+To farms, all humbe pest it of tainsain?
+
+Secour ERCANGIUS:
+I loven is shill not thy rit loves clonurs;
+And by wifill shall life vock blides weenct,
+I and knoth cupess belive bothis stromed be thimbourble,
+Come he pride hem for wirse. With which mith of is.
+
+ESISBELY:
+Lord! it swe uscought, hord coured have pav
+
+TEMPERATURE 1.3
+
+ROMEO:
+So, And you mad! and lachuth te-rrowak letch?
+And disge, youl ner your be-my caciom!
+
+SINCESIO:
+How al jessinear: my.
+Usam, twenten't for my bour father of my bat;
+And I bear unt lood upraceseseds
+Roy, mawee, traive a peaty by prurst!
+King RFurspuctAidainke bother? let, tI the wafter,
+They wififoul, she my anick reave, ware if good:
+Sokiver
+sulds m
+
+
 
 ### Final Experiment
 
 **What I did:**
-[Describe generating from random weights, trained bigram, and trained Transformer using the same prompt]
+I generated 300 characters from the same prompt, with the same seed and settings (temperature 1.0, top_k 30), from three models: an untrained Transformer, the trained bigram from Mission 03, and the trained Transformer.
 
 **The three outputs:**
 
 **1. Random Transformer weights:**
-[Paste output]
+
+ROMEO:
+?vXT?fSM&OodXkNyzu$dX' !tuo;IBf:'DOI
+xDZH&yAhapNSdI!r::
+,TSUXI-EYZTUsXnZk:yKVargvaf
+;WdvE&SHK$Yv;g?qP-Qp?naQMWk:X e;,Nhgm bNWwt kJ?nhO$$WgBZNb t,t&bd'qBBWq:nU$lTY.TGhhgjPQ c!MWXIz!bw hmajB'Np.wq!NMgcXaj!k EbNjFhPMGyzTt.BIqjpO!&f$j$gFFZDc-;!NGnhjWZfmyf3Mi?nDt&!o3 'f WfNegZxX.tMqI tYs&oIqMZnEctHjPUug
 
 **2. Trained bigram model:**
-[Paste output]
+
+ROMEO:
+H:
+I myscer oucond andrinu, eromerint. wh byo: r t oncesed n amerd icknen. bonem,&$s, h tonghot nd, w, fieacou t mOLAUM--
+CKIUCAn f ch by aCKINGLO! anfube s oumMut quo me omorn-s
+O:
+Cllotre,o F owind isorr hok isone  ce&je en, theld t ithomy stubad wie,
+Tond pand Voree mir d had mys pumade,
+amves th
 
 **3. Trained Transformer:**
-[Paste output]
+
+ROMEO:
+
+For good Care show he: not nis but blood,
+You which mand shall leck this ourmore ble of the fore
+To kirs, o' be thing po coise and stray fall whath shing of Mone,
+What pant his bumadk treate so to ind:
+Hee jow bot dier-more mot'st you.
+
+HERCK:
+Whet where a not whot poan'd the kin the his wast,
+He a
 
 
 **My comparison:**
-[Compare spelling, punctuation, structure, consistency, and repetition across the three stages. What does this three-stage comparison tell the story of?]
+
 
 ### Comprehension Questions
 
